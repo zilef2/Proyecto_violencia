@@ -4,3 +4,4 @@ import pandas as pd
 path = 'Archivocsv/V_intrafamiliar.csv'
 df = pd.read_csv(path)
 print(df.head())
+
