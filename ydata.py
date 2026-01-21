@@ -1,19 +1,30 @@
 import pandas as pd
 import gdown
+import os
 from ydata_profiling import ProfileReport
 
-# ID extraído de tu URL: 1yr0yFbt_yGUw1WxgFbzEetj-HIJGNI2v
+# Configuración del archivo
 id_archivo = '1yr0yFbt_yGUw1WxgFbzEetj-HIJGNI2v'
 url_descarga = f'https://drive.google.com/uc?id={id_archivo}'
+nombre_archivo = 'datos.csv'
 
-# Esto descarga el archivo al almacenamiento temporal de Colab
-gdown.download(url_descarga, 'datos.csv', quiet=False)
+# Verificación: Solo descarga si el archivo NO existe
+if not os.path.exists(nombre_archivo):
+    print(f"Descargando {nombre_archivo}...")
+    gdown.download(url_descarga, nombre_archivo, quiet=False)
+else:
+    print(f"El archivo '{nombre_archivo}' ya existe. Saltando descarga.")
+
+
 
 # Leer y procesar
-df = pd.read_csv('datos.csv')
+df = pd.read_csv(nombre_archivo)
+df = df.drop(columns=["Transgénero", "Orientación Sexual"], errors="ignore")
+
+# Generar el reporte
 profile = ProfileReport(df, title="Reporte Online")
-# profile.to_notebook_iframe()
 
-profile.to_file("reporte_violencia.html")
+# Guardar como HTML para ver en PyCharm
+profile.to_file("reporte_violencia2.html")
 
-print("Reporte generado con éxito.")
+print("Reporte generado con éxito. Búscalo en tu carpeta como 'reporte_violencia.html'")
